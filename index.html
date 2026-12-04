@@ -796,7 +796,7 @@ async function fetchSheets(note) {
   const errors = [];
   for (const def of SHEETS.filter(d => d.url)) {
     try {
-      const res = await fetch(def.url, { cache: 'no-store' });
+      const res = await fetch(def.url + (def.url.includes('?') ? '&' : '?') + '_=' + Date.now(), { cache: 'no-store' });
       if (!res.ok) throw new Error('máy chủ trả về lỗi ' + res.status);
       const text = await res.text();
       if (/^\s*</.test(text)) throw new Error('link trả về trang web thay vì dữ liệu CSV, hãy kiểm tra lại bước “Xuất bản lên web”');
