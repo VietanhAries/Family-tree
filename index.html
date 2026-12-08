@@ -375,7 +375,7 @@ function drawCards(m) {
       <title>${esc(p.name)} (${esc(p.id)})</title>
       <rect class="box" width="${C.w}" height="${C.h}" rx="8" stroke="${c}"/><rect width="6" height="${C.h}" rx="3" fill="${c}"/>
       <text class="name" x="16" y="22">${tspans}</text>
-      <text class="year" x="16" y="${metaY}">${esc(years)}<tspan class="code" dx="${years ? 8 : 0}">${esc(p.id)}</tspan></text></g>`;
+      <text class="year" x="16" y="${metaY}">${esc(years)}</text></g>`;
   }).join('');
 }
 
