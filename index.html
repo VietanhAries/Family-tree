@@ -34,7 +34,6 @@ svg{display:block}
 .card .name{font-weight:600;font-size:13px;fill:var(--ink)}
 .card .nick{font-weight:400;font-size:12px;fill:var(--mute)}
 .card .year{font-size:12px;fill:var(--mute)}
-.card .code{font-size:10.5px;fill:var(--mute)}
 .edge{fill:none;stroke:var(--line);stroke-width:1.6}
 .gen-label{font-size:12px;font-weight:600;fill:var(--mute)}
 .dim{opacity:.22}                                      /* mờ đi khi chọn một người */
@@ -93,7 +92,7 @@ const CONFIG = {
   // Tên cột trong sheet: viết thường, không dấu ("Mã vợ/chồng" -> "ma vo chong")
   columns: {
     id: ['ma thanh vien', 'ma tv', 'id'], name: ['ho va ten', 'ho ten', 'ten'],
-    birth: ['nam sinh'], death: ['nam mat'], birthDate: ['ngay sinh'], deathDate: ['ngay mat'],
+    birth: ['nam sinh'], death: ['nam mat'], birthDate: ['ngay sinh', 'ngay thang nam sinh', 'dob'], deathDate: ['ngay mat', 'ngay thang nam mat', 'dod'],
     father: ['ma bo', 'ma cha'], mother: ['ma me'], spouse: ['ma vo chong', 'ma vo', 'ma chong', 'ma vc'],
     gender: ['gioi tinh', 'gioi', 'phai']
   }
@@ -112,7 +111,11 @@ function parseDate(v) {
   }
   const s = String(v ?? '').trim();
   let m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);       // 25/12/1950
-  if (m) return { y: +m[3], m: +m[2], d: +m[1] };
+  if (m) {
+    let d = +m[1], mo = +m[2];
+    if (mo > 12 && d <= 12) [d, mo] = [mo, d];                      // sheet đang để kiểu tháng/ngày/năm thì đảo lại
+    return mo > 12 || d > 31 ? { y: +m[3] } : { y: +m[3], m: mo, d };
+  }
   m = s.match(/^(\d{4})[\/.\-](\d{1,2})[\/.\-](\d{1,2})$/);           // 1950-12-25
   if (m) return { y: +m[1], m: +m[2], d: +m[3] };
   m = s.match(/\d{4}/);
